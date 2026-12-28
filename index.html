@@ -35,8 +35,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #titulo h1{margin:0;font-size:clamp(58px,15vw,120px);line-height:.95;font-weight:700;color:#fff;text-shadow:0 5px 0 var(--uva),0 -3px 0 var(--uva),4px 0 0 var(--uva),-4px 0 0 var(--uva)}
 #titulo p{margin:0 0 6px;font-size:23px;color:#fff;font-weight:600;text-shadow:0 2px 0 var(--uva),0 0 8px var(--uva)}
 #titulo div{display:grid;gap:12px;position:absolute;bottom:6vh}
-#arriba{position:fixed;left:12px;top:max(12px,calc(env(safe-area-inset-top) + 4px));max-width:calc(100% - 24px);display:flex;align-items:flex-start;gap:8px;pointer-events:none}
-#volver{pointer-events:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 18px 12px 14px;font-size:18px}
+#arriba{position:fixed;left:12px;top:max(12px,calc(env(safe-area-inset-top) + 4px));right:12px;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+#arriba .b{pointer-events:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 18px 12px;font-size:18px}
+#arriba #volver{padding-left:14px}
+#inicio{margin-left:auto}
 #volver::before{content:"";width:9px;height:15px;background:var(--rojo);clip-path:polygon(67% 0,100% 0,100% 20%,67% 20%,67% 40%,33% 40%,33% 60%,67% 60%,67% 80%,100% 80%,100% 100%,67% 100%,67% 80%,33% 80%,33% 60%,0 60%,0 40%,33% 40%,33% 20%,67% 20%)}
 #chip{min-width:0;background:var(--uva);color:#fff;padding:9px 18px;clip-path:var(--px);font-size:18px}
 #accion{position:fixed;left:50%;translate:-50%;bottom:max(26px,5vh);white-space:nowrap}
@@ -103,7 +105,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <body>
 <canvas id="c" role="img" aria-label="Andreina y su pareja paseando por una ciudad en pixel art"></canvas>
 <div id="titulo"><h1>Nuestro mundo</h1><p>Una cita para Andreina</p><div><button class="b" id="jugar">Empezar la cita</button><button class="b dos" id="cero" hidden>Empezar la cita de nuevo</button><button class="b dos" id="instala" hidden>Guardar en mi celular</button></div></div>
-<div id="arriba"><button id="volver" class="b dos" hidden>Volver</button><div id="chip" hidden aria-live="polite"></div></div>
+<div id="arriba"><button id="volver" class="b dos" hidden>Volver</button><div id="chip" hidden aria-live="polite"></div><button id="inicio" class="b dos" hidden>Inicio</button></div>
 <button id="accion" class="b" hidden></button>
 <div id="globo" hidden aria-hidden="true"><span></span></div>
 <div id="sub" hidden aria-live="polite"></div>
@@ -270,7 +272,7 @@ function astros(T,dt){
  if(n>0)for(const[x,y,f,g]of estrellas){c.globalAlpha=n*(calma?.8:.55+.45*Math.sin(T*1.6+f));c.fillStyle=g?'#ffd9ec':'#fff';c.fillRect(x,y,1,1);if(g){c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3)}}
  c.globalAlpha=1;
  if(t<.5){const y=t<0?G*.18+(1+t)*(G*.45):G-120+t*230,x=W*.7;brilla(x,y,46,'#ffd27a',.9);c.fillStyle=t<-.3?'#fff3b0':'#ffe08a';disco(x,y,15)}
- if(n>0&&jugando){const x=W*.8,y=G*.2+(1-n)*60;c.globalAlpha=n;brilla(x,y,40,'#c9a4ff',n*.8);c.fillStyle='#fff6dc';disco(x,y,13);c.fillStyle='#e6d3c4';R(c,x-6,y-4,4,4,'#e6d3c4');R(c,x+3,y+3,5,4,'#e6d3c4');R(c,x+2,y-8,3,2,'#e6d3c4');c.globalAlpha=1}
+ if(n>0&&$('#titulo').hidden){const x=W*.8,y=G*.2+(1-n)*60;c.globalAlpha=n;brilla(x,y,40,'#c9a4ff',n*.8);c.fillStyle='#fff6dc';disco(x,y,13);c.fillStyle='#e6d3c4';R(c,x-6,y-4,4,4,'#e6d3c4');R(c,x+3,y+3,5,4,'#e6d3c4');R(c,x+2,y-8,3,2,'#e6d3c4');c.globalAlpha=1}
  if((proxima-=dt)<0&&t>.6){fugaz();proxima=lluvia?az(.05,.22):az(5,11)}
  fugaces=fugaces.filter(f=>{f.x+=f.v*dt;f.y+=f.v*.45*dt;f.l-=dt;for(let i=0;i<14;i++){c.globalAlpha=lim(f.l,0,1)*(1-i/14);R(c,f.x-i*3,f.y-i*1.35,i<3?2:1,i<3?2:1,i<4?'#fff':'#ffb8dd')}c.globalAlpha=1;return f.l>0});
  for(let i=0;i<7;i++){const q=nube(i%3),x=((i*137+T*(2+i%4*1.5))%(W+q.width*2))-q.width,y=G*(.07+.075*((i*4)%7));c.globalAlpha=t>.5?.2:t>.1?.6:.85;c.drawImage(q,x|0,y|0);c.globalAlpha=1}
@@ -437,7 +439,6 @@ const SALE=Symbol('volver');let corta=null,freno=null,propia=false;
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),ya=p=>freno?Promise.race([p,freno]):p,espera=ms=>ya(pausa(ms));
 async function conVolver(f,casa){
  const fuera=[corta,freno],x=px;let no;freno=new Promise((_,r)=>no=r);freno.catch(()=>{});corta=()=>{corta=null;nota(440,.12);nota(330,.16,.04,'triangle',.07);no(SALE)};
- if(!history.state)history.pushState(1,'');
  try{await f()}catch(e){if(e!==SALE)throw e;corta=freno=null;
   avanza=sigue=null;propia=carta=false;for(const q of['#opciones','#dialogo','#sub','#papel','#juego','#carta','#cuenta'])$(q).hidden=true;chip('');
   for(const o of[crisp,ba,ga,ci,co])if(o)o.fin=null;if(ba)ba.s=1e9;if(muda){muda=false;suena()}
@@ -446,8 +447,12 @@ async function conVolver(f,casa){
  }finally{[corta,freno]=fuera}
 }
 $('#volver').onclick=()=>corta?.();
-/* el botón "atrás" del teléfono también regresa, en vez de cerrar el juego */
-addEventListener('popstate',()=>{if(ocupado){history.pushState(1,'');corta?.()}});
+/* de la calle a la primera pantalla; la partida sigue guardada */
+async function portada(){if(ocupado)return;ocupado=true;calla();dir=0;$('#accion').hidden=true;chip('');await fundido(()=>{px=200;cara=1;mareo=0;titulo();$('#titulo').hidden=false})}
+$('#inicio').onclick=portada;
+/* el botón "atrás" del teléfono también regresa: de la actividad a la calle y de la calle al inicio */
+const atras=()=>corta?corta():portada();
+addEventListener('popstate',()=>{if(!$('#titulo').hidden)return;if(ocupado)history.pushState(1,'');atras()});
 let sigue=null,avanza=null;
 const dg=$('#dialogo'),op=$('#opciones'),sub=$('#sub');
 async function di(q,texto,queda){
@@ -1352,7 +1357,7 @@ const PINTA={casita:cuarto,baile:pista,garra:garraD,cielo:cielo2,columpio:vaiven
 /* ═════════ Bucle ═════════ */
 let antes=0,tecla=0,listo=false;
 function cuadro(ms){
- const T=ms/1000,dt=Math.min(.05,T-antes);antes=T;requestAnimationFrame(cuadro);if(!listo)return;const sin=!corta||propia||carta,bv=$('#volver');if(bv.hidden!==sin)bv.hidden=sin;
+ const T=ms/1000,dt=Math.min(.05,T-antes);antes=T;requestAnimationFrame(cuadro);if(!listo)return;const sin=!corta||propia||carta,bv=$('#volver');if(bv.hidden!==sin)bv.hidden=sin;if($('#inicio').hidden!==ocupado)$('#inicio').hidden=ocupado;
  t+=lim(tMeta-t,-dt*.12,dt*.12);if(risa>0)risa-=dt;
  if(escena==='calle'){
   if(!ocupado){const d=tecla||dir;if(d){cara=d;const v=px;px=lim(px+d*96*dt*(1+mareo*.25*Math.sin(T*3)),60,LARGO-250);fase+=dt;quieto=0;dir=d;
@@ -1375,7 +1380,7 @@ cv.addEventListener('pointermove',e=>{if(dedo||escena==='crispetas')apunta(e)});
 for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,()=>{dedo=false;dir=0});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 const TEC={ArrowLeft:-1,a:-1,A:-1,ArrowRight:1,d:1,D:1};
-addEventListener('keydown',e=>{if(TEC[e.key]){tecla=TEC[e.key];e.preventDefault()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();if(avanza||sigue)toca();else if(TOQUE[escena])TOQUE[escena]();else if(!ocupado)entra()}else if(e.key==='Escape')corta?.()});
+addEventListener('keydown',e=>{if(TEC[e.key]){tecla=TEC[e.key];e.preventDefault()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();if(avanza||sigue)toca();else if(TOQUE[escena])TOQUE[escena]();else if(!ocupado)entra()}else if(e.key==='Escape')atras()});
 addEventListener('keyup',e=>{if(TEC[e.key]===tecla){tecla=0;dir=0}});
 addEventListener('blur',()=>{tecla=0;dir=0;dedo=false});
 addEventListener('resize',mide);
@@ -1383,13 +1388,13 @@ addEventListener('resize',mide);
 /* ═════════ Arranque ═════════ */
 function comienza(nuevo){
  if(nuevo){E={...E,paso:0,lata:1,lata2:0,peluche:null};guarda();FOCOS.forEach(f=>f.on=false);arbolOn=false}
- try{ax=new(window.AudioContext||webkitAudioContext)()}catch{}
+ try{ax??=new(window.AudioContext||webkitAudioContext)()}catch{}if(!history.state)history.pushState(1,'');
  jugando=true;suena();acorde();$('#titulo').hidden=true;
  nuevoDia();px=[200,700,1300,2020,200][E.paso];if(E.paso>2){FOCOS.forEach(f=>f.on=true);arbolOn=true}t=tMeta=metaT();
  ocupado=false;if(E.paso===0)corre(inicio);else if(E.paso>3&&!E.saludo)corre(saludo);else meta();
 }
 $('#jugar').onclick=()=>comienza(false);$('#cero').onclick=async()=>{if(await papel({t:'¿Empezamos desde el principio?',p:'La historia vuelve a la primera parada y escoges otro peluche. Tus corazones, vales, ropa y recuerdos se quedan.',ops:['Volver','Sí, empezar de nuevo']}))comienza(true)};
-if(E.paso){$('#jugar').textContent=E.paso>3?'Volver a nuestro mundo':'Seguir nuestra cita';$('#cero').hidden=false}
+function titulo(){$('#jugar').textContent=E.paso>3?'Volver a nuestro mundo':E.paso?'Seguir nuestra cita':'Empezar la cita';$('#cero').hidden=!E.paso}titulo();
 /* ═════════ Guardarlo como aplicación ═════════ */
 {const b=$('#instala'),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let pide=null;
  b.hidden=app||!(ios||/Android/.test(ua));
