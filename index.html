@@ -35,7 +35,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #titulo h1{margin:0;font-size:clamp(58px,15vw,120px);line-height:.95;font-weight:700;color:#fff;text-shadow:0 5px 0 var(--uva),0 -3px 0 var(--uva),4px 0 0 var(--uva),-4px 0 0 var(--uva)}
 #titulo p{margin:0 0 6px;font-size:23px;color:#fff;font-weight:600;text-shadow:0 2px 0 var(--uva),0 0 8px var(--uva)}
 #titulo div{display:grid;gap:12px;position:absolute;bottom:6vh}
-#chip{position:fixed;left:12px;top:max(12px,calc(env(safe-area-inset-top) + 4px));max-width:calc(100% - 24px);background:var(--uva);color:#fff;padding:9px 18px;clip-path:var(--px);font-size:18px}
+#arriba{position:fixed;left:12px;top:max(12px,calc(env(safe-area-inset-top) + 4px));max-width:calc(100% - 24px);display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+#volver{pointer-events:auto;flex:none;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 18px 12px 14px;font-size:18px}
+#volver::before{content:"";width:9px;height:15px;background:var(--rojo);clip-path:polygon(67% 0,100% 0,100% 20%,67% 20%,67% 40%,33% 40%,33% 60%,67% 60%,67% 80%,100% 80%,100% 100%,67% 100%,67% 80%,33% 80%,33% 60%,0 60%,0 40%,33% 40%,33% 20%,67% 20%)}
+#chip{min-width:0;background:var(--uva);color:#fff;padding:9px 18px;clip-path:var(--px);font-size:18px}
 #accion{position:fixed;left:50%;translate:-50%;bottom:max(26px,5vh);white-space:nowrap}
 #dialogo{position:fixed;left:50%;translate:-50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(680px,calc(100% - 20px));background:var(--uva);clip-path:var(--px);padding:5px;cursor:pointer}
 #dialogo>div{background:#fff;clip-path:var(--px);min-height:124px;padding:16px 18px;display:flex;gap:14px;align-items:center}
@@ -63,7 +66,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #carta>div{max-width:680px;margin:auto;padding:36px clamp(24px,6vw,60px) 40px;color:var(--tinta);font:500 18px/34px Mali,"Comic Sans MS",system-ui,sans-serif;background:#fff repeating-linear-gradient(transparent 0 32px,#f7c6dd 32px 34px) 0 36px;clip-path:var(--px)}
 #carta p{margin:0 0 34px;text-wrap:pretty}
 #carta .firma{color:var(--rojo);font:600 clamp(24px,6vw,34px)/34px "Pixelify Sans",ui-monospace,monospace;line-height:34px}
-#carta .b{display:block;margin:0 auto;font:600 20px/1.35 "Pixelify Sans",ui-monospace,monospace}
+#carta>.b{display:block;width:fit-content;margin:0 0 14px max(0px,calc(50% - 340px));font:600 18px/1.35 "Pixelify Sans",ui-monospace,monospace;min-height:46px;padding:6px 18px 12px}
+#carta>div .b{display:block;margin:0 auto;font:600 20px/1.35 "Pixelify Sans",ui-monospace,monospace}
 #opciones.casa{grid-template-columns:repeat(4,1fr);gap:8px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 16px))}
 #opciones.casa .b{flex-direction:column;gap:3px;padding:8px 2px 12px;font-size:16px;min-height:0;justify-content:flex-start}
 #opciones.casa canvas{width:50px;height:50px}
@@ -91,7 +95,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media(orientation:landscape){#titulo div{display:flex;position:static}#opciones,#opciones.par,#opciones.solas{left:auto;right:3vw;translate:none;width:min(360px,34%);top:20vh;bottom:auto}#opciones.par{top:56vh}#sub{bottom:1.5vh;min-height:2.7em}#gran div{bottom:2.5vh}}
 @media(orientation:landscape){#opciones.casa{left:50%;right:auto;translate:-50%;top:auto;bottom:8px;width:min(880px,calc(100% - 16px));grid-template-columns:repeat(8,1fr);gap:6px}}
 @media(orientation:landscape) and (max-height:480px){#titulo .b{font-size:17px;padding:8px 16px 12px;white-space:nowrap}#opciones:not(.casa):has(>:nth-child(5)){grid-template-columns:1fr 1fr;width:min(600px,72%);top:64px}#opciones.casa{top:auto;bottom:4px}#opciones.casa .b{font-size:14px;padding:4px 2px 9px}#opciones.casa canvas{width:36px;height:36px}#juego .mesa{grid-template-columns:repeat(8,1fr);margin-bottom:10px}#juego>div{width:min(760px,100%);padding:12px 14px}#juego p{min-height:0;margin-bottom:10px}.hoja>div{padding:18px 20px}#papel img{max-height:46vh}#opciones,#opciones.solas{top:10px;gap:6px}#opciones .b{font-size:17px;padding:6px 10px 11px;min-height:44px}}
-@media(orientation:portrait) and (max-height:700px){#opciones{top:58px;gap:6px;width:calc(100% - 20px)}#opciones .b{font-size:17px;padding:8px 10px 12px;min-height:46px}#gran{padding-top:72vh}#gran h2{font-size:30px}#gran div{bottom:2.5vh}}
+@media(orientation:portrait) and (max-height:700px){#opciones{top:84px;gap:6px;width:calc(100% - 20px)}#opciones .b{font-size:17px;padding:8px 10px 12px;min-height:46px}#gran{padding-top:72vh}#gran h2{font-size:30px}#gran div{bottom:2.5vh}}
 @media(max-width:380px){#dialogo>div{padding:14px;gap:12px}#dialogo img{width:68px;height:68px}#dialogo p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){#dialogo i,#gran h2,#carta,.hoja{animation:none}}
 </style>
@@ -99,7 +103,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <body>
 <canvas id="c" role="img" aria-label="Andreina y su pareja paseando por una ciudad en pixel art"></canvas>
 <div id="titulo"><h1>Nuestro mundo</h1><p>Una cita para Andreina</p><div><button class="b" id="jugar">Empezar la cita</button><button class="b dos" id="cero" hidden>Empezar la cita de nuevo</button><button class="b dos" id="instala" hidden>Guardar en mi celular</button></div></div>
-<div id="chip" hidden aria-live="polite"></div>
+<div id="arriba"><button id="volver" class="b dos" hidden>Volver</button><div id="chip" hidden aria-live="polite"></div></div>
 <button id="accion" class="b" hidden></button>
 <div id="globo" hidden aria-hidden="true"><span></span></div>
 <div id="sub" hidden aria-live="polite"></div>
@@ -110,7 +114,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="juego" class="hoja" role="dialog" aria-modal="true" aria-label="Juego de parejas" hidden><div><p aria-live="polite"></p><div class="mesa"></div><button class="b dos">Volver a la casita</button></div></div>
 <div id="cuenta" hidden aria-hidden="true"></div><div id="flash"></div>
 <div id="velo"></div>
-<div id="carta" role="dialog" aria-modal="true" aria-label="Mi carta para ti" tabindex="-1" hidden><div>
+<div id="carta" role="dialog" aria-modal="true" aria-label="Mi carta para ti" tabindex="-1" hidden><button class="b dos">Volver</button><div>
   <p>Mi Andreina:</p>
   <p>Mi amor, quería regalarte un lugar que fuera solo tuyo, por eso hice este mundo: para que entres el día que tú quieras, a la hora que tú quieras, y siempre te acuerdes de nosotros.</p>
   <p>Contigo, amor, me gustan hasta los planes simples: ir a una tienda a mirar gafas, sentarnos en algún mirador, tomarnos miles de fotos y quedarnos con la más borrosa, y después quejarnos de que no nos tomamos fotos. Siempre que estés tú conmigo, siempre será un buen día.</p>
@@ -427,7 +431,23 @@ let jugando=false,muda=false;const suena=()=>musica.play().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musica.pause();else if(jugando){if(!muda)suena();ax?.resume?.();nuevoDia()}});
 
 /* ═════════ Guion: diálogos y opciones ═════════ */
-const espera=ms=>new Promise(r=>setTimeout(r,ms));
+/* Regresar: todo lo que hace esperar pasa por ya(). Si toca Volver, lo que esté a medias se corta
+   y conVolver() la deja donde estaba antes de empezar. corta es null cuando no hay de qué salir. */
+const SALE=Symbol('volver');let corta=null,freno=null,propia=false;
+const pausa=ms=>new Promise(r=>setTimeout(r,ms)),ya=p=>freno?Promise.race([p,freno]):p,espera=ms=>ya(pausa(ms));
+async function conVolver(f,casa){
+ const fuera=[corta,freno],x=px;let no;freno=new Promise((_,r)=>no=r);freno.catch(()=>{});corta=()=>{corta=null;nota(440,.12);nota(330,.16,.04,'triangle',.07);no(SALE)};
+ if(!history.state)history.pushState(1,'');
+ try{await f()}catch(e){if(e!==SALE)throw e;corta=freno=null;
+  avanza=sigue=null;propia=carta=false;for(const q of['#opciones','#dialogo','#sub','#papel','#juego','#carta','#cuenta'])$(q).hidden=true;chip('');
+  for(const o of[crisp,ba,ga,ci,co])if(o)o.fin=null;if(ba)ba.s=1e9;if(muda){muda=false;suena()}
+  const deja=()=>{escena=casa;px=x;pose=null;mareo=0;mimo='';tMeta=metaT()};
+  if(escena!==casa||Math.abs(px-x)>1)await fundido(deja);else{deja();$('#velo').classList.remove('v')}
+ }finally{[corta,freno]=fuera}
+}
+$('#volver').onclick=()=>corta?.();
+/* el botón "atrás" del teléfono también regresa, en vez de cerrar el juego */
+addEventListener('popstate',()=>{if(ocupado){history.pushState(1,'');corta?.()}});
 let sigue=null,avanza=null;
 const dg=$('#dialogo'),op=$('#opciones'),sub=$('#sub');
 async function di(q,texto,queda){
@@ -435,11 +455,11 @@ async function di(q,texto,queda){
  dg.hidden=false;$('#dialogo i').hidden=true;let listo=false;avanza=()=>listo=true;p.textContent='';
  for(let i=1;i<=texto.length&&!listo;i++){p.textContent=texto.slice(0,i);if(i%3===0&&q)nota(q==='el'?210:390,.04,.012,'square');await espera(calma?0:24)}
  p.textContent=texto;avanza=null;if(queda)return;
- $('#dialogo i').hidden=false;await new Promise(r=>sigue=r);sigue=null;dg.hidden=true;
+ $('#dialogo i').hidden=false;await ya(new Promise(r=>sigue=r));sigue=null;dg.hidden=true;
 }
 function elige(ops,par,dib){
- op.innerHTML='';op.className=par===true?'par':par?par:dg.hidden?'solas':'';op.hidden=false;op.style.setProperty('--d',dg.offsetHeight+22+'px');
- return new Promise(r=>ops.forEach((o,i)=>{const b=document.createElement('button');b.className='b'+(par&&i?' dos':dib?' dos':'');if(dib){const a=lienzo(44,44);a.setAttribute('aria-hidden','true');dib(a.getContext('2d'),i);b.append(a)}b.append(o);b.onclick=()=>{op.hidden=true;dg.hidden=true;nota(660,.12);nota(880,.18,.05,'triangle',.07);r(i)};op.append(b)}));
+ op.innerHTML='';op.className=par===true?'par':par?par:dg.hidden?'solas':'';op.hidden=false;propia=/^(Volver|Salir|Hoy no|Seguir paseando|Dejar de)/.test(ops[ops.length-1]);op.style.setProperty('--d',dg.offsetHeight+22+'px');
+ return ya(new Promise(r=>ops.forEach((o,i)=>{const b=document.createElement('button');b.className='b'+(par&&i?' dos':dib?' dos':'');if(dib){const a=lienzo(44,44);a.setAttribute('aria-hidden','true');dib(a.getContext('2d'),i);b.append(a)}b.append(o);b.onclick=()=>{op.hidden=true;dg.hidden=true;propia=false;nota(660,.12);nota(880,.18,.05,'triangle',.07);r(i)};op.append(b)})));
 }
 async function rotulo(s,ms=4600){sub.textContent=s;sub.hidden=false;await Promise.race([espera(ms),new Promise(r=>sigue=r)]);sigue=null}
 const toca=()=>{if(avanza)avanza();else if(sigue)sigue()};
@@ -455,9 +475,9 @@ const meta=()=>chip(E.paso>3&&cuantos()<7?`Corazones de hoy: ${cuantos()} de 7`:
 function avanzaA(n){if(E.paso<n){E.paso=n;guarda()}tMeta=metaT();meta()}
 const yaNo=async()=>di('el',['Primero las latas. Es tradición.','Antes pasemos por el Portal. Hay peluches y peli.','Primero encendamos las luces del parque.'][E.paso]);
 const corre=async f=>{if(ocupado)return;ocupado=true;calla();dir=0;$('#accion').hidden=true;chip('');try{await f()}finally{ocupado=false;pose=null;if(escena==='calle')meta()}};
-$('#accion').onclick=()=>cerca&&corre(cerca.f);
+const entra=()=>{const f=cerca?.f;if(f)corre(()=>conVolver(f,'calle'))};$('#accion').onclick=entra;
 
-function leeCarta(){const a=$('#carta');a.hidden=false;carta=true;a.scrollTop=0;a.focus();return new Promise(r=>$('#cierra').onclick=()=>{a.hidden=true;carta=false;r()})}
+function leeCarta(){const a=$('#carta');a.hidden=false;carta=true;a.scrollTop=0;a.focus();return ya(new Promise(r=>a.querySelectorAll('.b').forEach(b=>b.onclick=()=>{a.hidden=true;carta=false;r()})))}
 async function inicio(){
  pose='charla';await di('el','Hola, mi amor. Esta noche quiero preguntarte algo.');await di('el','Pero primero, salgamos. Como nos gusta.');
  pose=null;await di('',matchMedia('(pointer:coarse)').matches?'Mantén el dedo hacia el lado donde quieras caminar.':'Camina con las flechas del teclado, o mantén presionado el lado hacia donde quieras ir.');
@@ -476,12 +496,12 @@ async function tienda(){
 }
 async function portal(){
  if(E.paso<1)return yaNo();
- if(E.paso<2||await elige(['Ir directo al cine','Hacer el plan completo'])){
+ if(E.peluche===null||await elige(['Ir directo al cine','Hacer el plan completo'])){
   pose='charla';await di('el','Espera, espera. Mira esos peluches.');
   await di('','¿Cuál nos llevamos?',true);E.peluche=await elige(PELUCHES,false,(g,i)=>{g.scale(1.4,1.4);peluche(g,15,31,i)});guarda();acorde();suelta(px,G-60,16,['#ff7db8','#fff','#c9a4ff']);
   await di('el','Se parece a ti cuando te haces la seria. Se viene con nosotros.');await di('el','Y ahora, cine. Pero sin crispetas no hay película.');
   await fundido(()=>{escena='crispetas';pose=null;crisp={x:W/2,n:0,l:[],s:0}});
-  await di('','Mueve el balde y atrapa 20 crispetas.');chip('0 de 20');await new Promise(r=>crisp.fin=r);acorde();chip('');
+  await di('','Mueve el balde y atrapa 20 crispetas.');chip('0 de 20');await ya(new Promise(r=>crisp.fin=r));acorde();chip('');
   await di('el','La mitad se cayó al piso, pero de eso no hablamos.');
  }
  let k=await cartelera();
@@ -520,7 +540,7 @@ async function mirador(){
  await fundido(()=>{escena='mirador';mir={n:0,q:0};pose='espaldas';tMeta=1});
  await espera(1200);await di('el','Aquí fue nuestra primera salida. La ciudad abajo, las estrellas arriba, y tú.');await di('el','Quiero hacerte unas preguntas. Por cada una se va a encender una estrella.');
  for(const[i,[p,si,no]]of PREGUNTAS.entries()){await di('el',p,true);const k=await elige(['Sí','No'],true);mir.n=i+1;nota(ESC[i+2],1.4,.06);nota(ESC[i+2]*1.5,1.4,.03,'sine',.08);const e=estrellaC(i);suelta(e[0],e[1],14,['#fff','#ffd9ec','#ffd257'],34);await di('el',k?no:si)}
- await di('el','Ya no me quedan preguntas.');pose='pie';await espera(500);await di('el','Bueno… me queda una.');
+ corta=null;await di('el','Ya no me quedan preguntas.');pose='pie';await espera(500);await di('el','Bueno… me queda una.');
  muda=true;musica.pause();await espera(1500);mir.q=1;nota(523,2.5,.05,'sine');nota(784,2.5,.03,'sine',.3);
  await granPregunta();
  mir.q=2;muda=false;suena();acorde();lluvia=true;pose='manos';E.paso=4;guarda();
@@ -1001,7 +1021,7 @@ async function jardin(){await di('',E.flores<2?'Aquí va a crecer una flor por c
 async function algodon(){pose='algodon';nota(660,.1);nota(880,.15,.05,'triangle',.08);const l=elige1([[['ella','Este sabe a nube.'],['el','Tú sabes a cielo, entonces combinan.']],[['el','Pedí el más grande, para compartir.'],['ella','¿Compartir? ¿Y el tuyo dónde está?']],[['ella','Tienes algodón en el pelo.'],['el','¿Dónde? Ah, no, déjalo. Es para más tarde.']],[['el','Cierra los ojos y abre la boca.'],['ella','¿Es una trampa?'],['el','Sí. Es un beso con azúcar.']]]);for(const[q,s]of l)await di(q,s);amorcito(W/2,G-120);pose=null}
 /* un papelito en pantalla: cartas, vales y fotos */
 function papel({t:ti,p,img,l,ops}){const a=$('#papel');a.querySelector('h2').textContent=ti;a.querySelector('p').textContent=p||'';a.querySelector('p').hidden=!p;const i=a.querySelector('img'),ol=a.querySelector('ol');ol.hidden=!l;ol.innerHTML='';for(const x of l||[]){const y=document.createElement('li');y.textContent=x;ol.append(y)}i.hidden=!img;if(img)i.src=img;const b=a.querySelector('nav');b.innerHTML='';a.hidden=false;carta=true;a.focus();
- return new Promise(r=>ops.forEach((o,k)=>{const x=document.createElement('button');x.className='b'+(k?' dos':'');x.textContent=o;x.onclick=()=>{a.hidden=true;carta=false;nota(660,.12);r(k)};b.append(x)}))}
+ return ya(new Promise(r=>ops.forEach((o,k)=>{const x=document.createElement('button');x.className='b'+(k?' dos':'');x.textContent=o;x.onclick=()=>{a.hidden=true;carta=false;nota(660,.12);r(k)};b.append(x)})))}
 
 /* ═════════ Vestidos y adornos ═════════ */
 const orig={};
@@ -1081,7 +1101,8 @@ function iconoCasa(g,i){
 const trapo=(g,k,no)=>{for(let j=0;j<30;j+=.5){const w=j<9?11+(j<3?-3+j:0):j<12?9:9+(j-12)*1.05;R(g,22-w/2-1,7+j,w+2,.5,'#2e0b47');R(g,22-w/2,7+j,w,.5,k)}for(const a of[-6,0,6])for(let j=14;j<29;j+=.5)R(g,22+a*(j-6)/22,7+j,1,.5,'#00000026');if(no){g.fillStyle='#ffffffcc';g.fillRect(0,0,44,44);g.fillStyle='#d3123e';corazon(g,22,21,14);letra(g,no,22,26,14,'#fff')}};
 async function casita(){
  await fundido(()=>{escena='casita';mimo=''});
- for(;;){const k=await elige(CASA,'casa',iconoCasa);
+ for(;;){const k=await elige(CASA,'casa',iconoCasa);if(k===7)break;
+  await conVolver(async()=>{
   if(k===0){for(;;){const a=await elige(['Acariciarla','Darle un pescadito','Dormirla','Volver']);if(a===3)break;mimo=['mimo','pez','duerme'][a];if(a===2){nota(392,.4,.03);nota(330,.6,.03,'sine',.3);await espera(900);await di('','La gatita se quedó dormida. Bajito, bajito…')}else{for(let i=0;i<5;i++)nota(a?700+i*60:92,a?.06:.16,.03,a?'square':'triangle',i*.14);await espera(900);await di('',a?elige1(['Se lo comió en dos segundos y ahora te mira como si no hubiera comido nada.','Le guardó la cola del pescadito a tu novio. Qué detalle.','Ronroneó tan duro que vibró el sofá.']):elige1(GATITA))}if(a<2)mimo=''}}
   if(k===1)await closet();
   if(k===2)for(;;){nota(elige1(ESC),.4,.05);nota(elige1(ESC),.5,.03,'sine',.12);if(await papel({...papelito(),ops:['Sacar otro papelito','Cerrar el frasco']}))break}
@@ -1089,7 +1110,7 @@ async function casita(){
   if(k===4)await parejas();
   if(k===5){await baile();await fundido(()=>escena='casita')}
   if(k===6&&E.paso<4)await di('el','Todavía no. Ahí hay una sorpresa para el final de la cita.');else if(k===6){const a=await elige(['Leer mi carta','Leer el mensaje de hoy','Volver']);if(a===0)await leeCarta();if(a===1)await papel({t:'Mensaje de hoy',p:FRASES[diaN()%FRASES.length],ops:['Guardarlo']})}
-  if(k===7)break}
+  },'casita')}
  await fundido(()=>{escena='calle';px=155});
 }
 async function closet(){for(;;){const a=await elige(['Vestidos','Adornos','Volver']);if(a===2)return;
@@ -1112,12 +1133,12 @@ const FIG=12;function figura(g,i){
  if(i===10){for(const s of[-1,1]){oval(g,22+s*10,22,10,9,'#1a1024');oval(g,22+s*10,22,7.5,6.5,'#cfe6ff');R(g,22+s*10-4,18,3,2,'#fff')}R(g,20,20,4,2.5,'#1a1024')}if(i===11)gatita(g,22,52,0,'',1.5)}
 function parejas(){const a=$('#juego'),z=a.querySelector('.mesa'),h=a.querySelector('p'),f=Array.from({length:FIG},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,8),l=[...f,...f].sort(()=>Math.random()-.5);let ab=[],n=0,ok=0,no=false;
  z.innerHTML='';h.textContent='Encuentra las parejas. Como tú y yo.';a.hidden=false;carta=true;
- return new Promise(r=>{const fin=()=>{a.hidden=true;carta=false;r()};a.querySelector('.b').onclick=fin;
+ return ya(new Promise(r=>{const fin=()=>{a.hidden=true;carta=false;r()};a.querySelector('.b').onclick=fin;
   l.forEach((k,i)=>{const b=document.createElement('button'),q=lienzo(44,44);figura(q.getContext('2d'),k);q.setAttribute('aria-hidden','true');b.setAttribute('aria-label',`Carta ${i+1}, tapada`);b.append(q);z.append(b);
    b.onclick=async()=>{if(no||b.classList.contains('ab'))return;b.classList.add('ab');b.setAttribute('aria-label',`Carta ${i+1}, figura ${k+1}`);nota(ESC[k%9],.15,.04);ab.push([b,k]);if(ab.length<2)return;n++;const[[x,u],[y,v]]=ab;ab=[];
     if(u===v){x.classList.add('ok');y.classList.add('ok');nota(1047,.3,.05,'triangle',.1);nota(1319,.4,.05,'triangle',.2);ok++;h.textContent=['Hacen buena pareja.','Tal para cual.','Se encontraron.','Eran el uno para el otro.','Como nosotros.','Ya casi…','¡Falta una!',''][ok-1];
      if(ok===8){const m=!E.pares||n<E.pares;if(m)E.pares=n;gana(2);acorde();h.textContent=`¡Todas en ${n} intentos! ${m?'Es tu mejor marca.':`Tu mejor marca es ${E.pares}.`} Ganaste 2 corazones.`}}
-    else{no=true;await espera(850);for(const e of[x,y]){e.classList.remove('ab');e.setAttribute('aria-label','Carta tapada')}no=false}}})})}
+    else{no=true;await pausa(850);for(const e of[x,y]){e.classList.remove('ab');e.setAttribute('aria-label','Carta tapada')}no=false}}})}))}
 
 /* ═════════ Cuerpos que bailan ═════════
    Cada personaje se dibuja por franjas: así la cadera, los hombros y la cabeza se mueven aparte,
@@ -1180,7 +1201,7 @@ async function baile(){
   const D=BAILES[k];muda=true;musica.pause();duo=null;
   await fundido(()=>{escena='baile';part=[];ba={D,s:0,n:[],ok:0,c:0,max:0,h:0,m:'',mt:0}});
   for(let i=0;i<D.total;i++)if(D.mel[i%D.mel.length]&&D.da(i))ba.n.push({t:i*D.co,o:i%(D.f===6?6:8)===0});
-  ba.t0=performance.now()/1000+2.4;chip('Toca cuando el corazón llegue al aro');await new Promise(r=>ba.fin=r);chip('');
+  ba.t0=performance.now()/1000+2.4;chip('Toca cuando el corazón llegue al aro');await ya(new Promise(r=>ba.fin=r));chip('');
   const p=ba.ok/ba.n.length,g=p>.85?3:p>.5?2:1;gana(g);acorde();
   await di('el',p>.85?elige1(['¿Tú de dónde sacaste ese ritmo? Quedé enamorado otra vez.','Nos salió de película. ¿Viste cómo nos miraban?']):p>.5?elige1(['Bailamos lindo. Y solo te pisé dos veces.','Tú bailas y yo hago lo que puedo. Buen equipo.']):elige1(['No le pegamos a ninguna, pero qué rico abrazarte bailando.','El ritmo se perdió. Nosotros no.']));
   await di('',`Le pegaste a ${ba.ok} de ${ba.n.length}. Ganaste ${g} ${g>1?'corazones':'corazón'}.`);muda=false;suena();
@@ -1227,7 +1248,7 @@ async function garra(){
  if(E.paso<1)return yaNo();
  await fundido(()=>{escena='garra';const n=Math.floor(gaW()/25);ga={x:W/2,y:0,f:0,t:0,b:[0,1,2,3].flatMap(f=>Array.from({length:n-f},(_,i)=>({x:(i-(n-f-1)/2)*25+az(-1.5,1.5),y:-12-f*21,k:(i+f*2)%6})))}});
  await di('el',elige1(['Yo pongo la moneda y tú pones el talento.','La última vez casi. Hoy sí.','Dicen que esta máquina solo se deja ganar de gente linda. O sea, de ti.']));
- for(;;){ga.f=0;ga.q=null;chip('Toca para bajar la garra');const p=await new Promise(r=>ga.fin=r);chip('');
+ for(;;){ga.f=0;ga.q=null;chip('Toca para bajar la garra');const p=await ya(new Promise(r=>ga.fin=r));chip('');
   if(!p)await di('el',elige1(['¡Casi! Esa bolita me miró feo.','Se resbaló. Yo lo vi, eso fue trampa.','No importa. Mi premio eres tú.']));
   else{acorde();suelta(W/2,G-70,34,['#ffd257','#fff',GAK[p.k]],70);
    const l=VALES.map((_,i)=>i).filter(i=>VALES[i]&&!(E.vales>>i&1));
@@ -1256,7 +1277,7 @@ let ci;
 async function telescopio(){
  const n=[...CIELOS.keys()].filter(i=>!(E.cielos>>i&1));let k=n.length?n[0]:Math.random()*CIELOS.length|0;
  await di('el',n.length?'Mira por aquí. Toca las estrellas en orden, a ver qué dibujo sale.':'Ya nos sabemos este cielo de memoria. Pero contigo lo miro otra vez.');
- for(;;){await fundido(()=>{escena='cielo';ci={k,i:0,l:0}});chip('Toca la estrella que parpadea');await new Promise(r=>ci.fin=r);chip('');const nu=!(E.cielos>>k&1);if(nu){E.cielos|=1<<k;gana(2)}acorde();await espera(700);
+ for(;;){await fundido(()=>{escena='cielo';ci={k,i:0,l:0}});chip('Toca la estrella que parpadea');await ya(new Promise(r=>ci.fin=r));chip('');const nu=!(E.cielos>>k&1);if(nu){E.cielos|=1<<k;gana(2)}acorde();await espera(700);
   await papel({t:CIELOS[k][0],p:CIELOS[k][2],ops:[nu?'Ganamos 2 corazones':'Qué lindo']});if(nu&&E.cielos===(1<<CIELOS.length)-1)await di('el','Llenamos el cielo completo. Ya hay constelaciones que solo entendemos tú y yo.');
   k=(k+1)%CIELOS.length;if(await elige(['Buscar otro dibujo','Dejar de mirar']))break}
  await fundido(()=>escena='calle');
@@ -1300,7 +1321,7 @@ let co;
 async function columpio(){
  await fundido(()=>{escena='columpio';co={a:-.26,w:0,n:0,e:0,mt:0,m:''}});
  await di('el',elige1(['Agárrate duro. ¿Lista?','Hoy te empujo hasta las estrellas. Literal.','Tú te diviertes y yo hago ejercicio. Me parece justo.']));
- chip('Toca cuando el columpio vuelva hacia mí');await new Promise(r=>co.fin=r);chip('');acorde();gana(2);suelta(W/2,G-150,40,['#ffd257','#fff','#ff9acb'],80);await espera(1200);
+ chip('Toca cuando el columpio vuelva hacia mí');await ya(new Promise(r=>co.fin=r));chip('');acorde();gana(2);suelta(W/2,G-150,40,['#ffd257','#fff','#ff9acb'],80);await espera(1200);
  await di('ella',elige1(['¡Las toqué! ¡Las tres!','¡Más alto! No, mentira, más bajito.','Desde arriba te ves chiquitico y lindo.']));await di('el',elige1(['Yo ya tengo la mía. La estoy empujando.','Bájame una para la casita.','Vuela todo lo que quieras. Yo aquí te espero.']));await di('','Alcanzaste las 3 estrellas. Ganaste 2 corazones.');
  await fundido(()=>escena='calle');
 }
@@ -1331,7 +1352,7 @@ const PINTA={casita:cuarto,baile:pista,garra:garraD,cielo:cielo2,columpio:vaiven
 /* ═════════ Bucle ═════════ */
 let antes=0,tecla=0,listo=false;
 function cuadro(ms){
- const T=ms/1000,dt=Math.min(.05,T-antes);antes=T;requestAnimationFrame(cuadro);if(!listo)return;
+ const T=ms/1000,dt=Math.min(.05,T-antes);antes=T;requestAnimationFrame(cuadro);if(!listo)return;const sin=!corta||propia||carta,bv=$('#volver');if(bv.hidden!==sin)bv.hidden=sin;
  t+=lim(tMeta-t,-dt*.12,dt*.12);if(risa>0)risa-=dt;
  if(escena==='calle'){
   if(!ocupado){const d=tecla||dir;if(d){cara=d;const v=px;px=lim(px+d*96*dt*(1+mareo*.25*Math.sin(T*3)),60,LARGO-250);fase+=dt;quieto=0;dir=d;
@@ -1354,7 +1375,7 @@ cv.addEventListener('pointermove',e=>{if(dedo||escena==='crispetas')apunta(e)});
 for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,()=>{dedo=false;dir=0});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 const TEC={ArrowLeft:-1,a:-1,A:-1,ArrowRight:1,d:1,D:1};
-addEventListener('keydown',e=>{if(TEC[e.key]){tecla=TEC[e.key];e.preventDefault()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();if(avanza||sigue)toca();else if(TOQUE[escena])TOQUE[escena]();else if(!ocupado&&cerca)corre(cerca.f)}});
+addEventListener('keydown',e=>{if(TEC[e.key]){tecla=TEC[e.key];e.preventDefault()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();if(avanza||sigue)toca();else if(TOQUE[escena])TOQUE[escena]();else if(!ocupado)entra()}else if(e.key==='Escape')corta?.()});
 addEventListener('keyup',e=>{if(TEC[e.key]===tecla){tecla=0;dir=0}});
 addEventListener('blur',()=>{tecla=0;dir=0;dedo=false});
 addEventListener('resize',mide);
@@ -1367,7 +1388,7 @@ function comienza(nuevo){
  nuevoDia();px=[200,700,1300,2020,200][E.paso];if(E.paso>2){FOCOS.forEach(f=>f.on=true);arbolOn=true}t=tMeta=metaT();
  ocupado=false;if(E.paso===0)corre(inicio);else if(E.paso>3&&!E.saludo)corre(saludo);else meta();
 }
-$('#jugar').onclick=()=>comienza(false);$('#cero').onclick=()=>comienza(true);
+$('#jugar').onclick=()=>comienza(false);$('#cero').onclick=async()=>{if(await papel({t:'¿Empezamos desde el principio?',p:'La historia vuelve a la primera parada y escoges otro peluche. Tus corazones, vales, ropa y recuerdos se quedan.',ops:['Volver','Sí, empezar de nuevo']}))comienza(true)};
 if(E.paso){$('#jugar').textContent=E.paso>3?'Volver a nuestro mundo':'Seguir nuestra cita';$('#cero').hidden=false}
 /* ═════════ Guardarlo como aplicación ═════════ */
 {const b=$('#instala'),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let pide=null;
