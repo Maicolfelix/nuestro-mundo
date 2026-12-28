@@ -1,5 +1,5 @@
 /* Guarda el juego en el teléfono para que abra aunque no haya internet. */
-const CAJA='nuestro-mundo-1',LISTA=['./','manifest.webmanifest','media/pareja.webp','media/manos.webp','media/cara-ella.webp','media/cara-el.webp','media/ambiente.mp3','media/icono-192.png'];
+const CAJA='nuestro-mundo-2',LISTA=['./','manifest.webmanifest','media/pareja.webp','media/manos.webp','media/baile.webp','media/cara-ella.webp','media/cara-el.webp','media/ambiente.mp3','media/icono-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(CAJA).then(c=>c.addAll(LISTA.map(u=>new Request(u,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('nuestro-mundo-')&&k!==CAJA).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 const mete=async(clave,r)=>{if(r.status===200||r.type==='opaque')await(await caches.open(CAJA)).put(clave,r.clone());return r};
